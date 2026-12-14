@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-red: #E31E24;
+    --brand-navy: #0B1F5C;
+    --brand-yellow: #FFC20E;
+    --brand-sky: #E0F2FE;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Poster-inspired speed-line & road animations */
+@keyframes roadDash {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-120px);
+  }
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes truckDrive {
+  0% {
+    transform: translateX(-18%) translateY(0px);
+  }
+  25% {
+    transform: translateX(18%) translateY(-1.5px);
+  }
+  50% {
+    transform: translateX(52%) translateY(0px);
+  }
+  75% {
+    transform: translateX(85%) translateY(-1.5px);
+  }
+  100% {
+    transform: translateX(118%) translateY(0px);
+  }
+}
+
+@keyframes ctaPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 14, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 194, 14, 0);
+  }
+}
+
+.animate-road-dash {
+  animation: roadDash 1.4s linear infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDriftSlow 18s ease-in-out infinite;
+}
+
+.animate-truck-drive {
+  animation: truckDrive 11s linear infinite;
+}
+
+.animate-cta-pulse {
+  animation: ctaPulse 2.4s ease-in-out infinite;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-road-dash,
+  .animate-cloud-drift,
+  .animate-truck-drive,
+  .animate-cta-pulse {
+    animation: none !important;
+  }
+}
